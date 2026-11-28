@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>HALO // MUSE - RECRUIT OS • JHOSS</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Orbitron & Rajdhani for Cyberpunk / Sci-Fi aesthetics -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            hud: {
+              cyan: '#00f3ff',
+              cyanGlow: 'rgba(0, 243, 255, 0.4)',
+              orange: '#ff8800',
+              red: '#ff2a55',
+              blue: '#0066ff',
+              darkBg: '#090d14',
+              panelBg: 'rgba(12, 20, 31, 0.85)',
+              metal: '#1e2631',
+              metalDark: '#121720',
+              accentGold: '#d4af37',
+              accentCopper: '#b87333'
+            }
+          },
+          fontFamily: {
+            hud: ['Orbitron', 'sans-serif'],
+            tech: ['Rajdhani', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Sci-Fi Chassis & Holographic Effects */
+    body {
+      background-color: #05080c;
+      color: #c0e6ff;
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Heavy Industrial Metallic Border & Screws */
+    .chassis-frame {
+      background: linear-gradient(135deg, #2a3442 0%, #151c26 50%, #0d1219 100%);
+      border: 3px solid #3b4c63;
+      box-shadow: 0 0 35px rgba(0, 243, 255, 0.15), inset 0 0 15px rgba(0, 0, 0, 0.8);
+      position: relative;
+    }
+
+    .screw {
+      width: 14px;
+      height: 14px;
+      background: linear-gradient(145deg, #4a5c75, #1a222e);
+      border-radius: 50%;
+      border: 1px solid #627a9b;
+      position: absolute;
+      box-shadow: inset 1px 1px 2px rgba(255,255,255,0.3), 1px 1px 3px rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+    }
+    .screw::after {
+      content: '';
+      width: 8px;
+      height: 2px;
+      background-color: #0f151d;
+      transform: rotate(45deg);
+    }
+
+    /* Animated Grid Canvas & Background Lines */
+    .grid-bg {
+      background-image: 
+        linear-gradient(to right, rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+      animation: gridMove 20s linear infinite;
+    }
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 48px 48px; }
+    }
+
+    /* Holographic Scanlines */
+    .scanline-overlay {
+      background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0, 243, 255, 0.03) 50%,
+        rgba(0, 243, 255, 0.03)
+      );
+      background-size: 100% 4px;
+      pointer-events: none;
+    }
+
+    /* Glowing HUD Elements */
+    .glow-cyan {
+      text-shadow: 0 0 10px rgba(0, 243, 255, 0.7), 0 0 20px rgba(0, 243, 255, 0.4);
+    }
+    .border-cyan-glow {
+      box-shadow: 0 0 12px rgba(0, 243, 255, 0.4), inset 0 0 10px rgba(0, 243, 255, 0.15);
+      border-color: #00f3ff;
+    }
+    .border-orange-glow {
+      box-shadow: 0 0 12px rgba(255, 136, 0, 0.4), inset 0 0 8px rgba(255, 136, 0, 0.15);
+      border-color: #ff8800;
+    }
+
+    /* Laser Line Beam Sweep */
+    .laser-beam {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #00f3ff, transparent);
+      animation: laserSweep 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes laserSweep {
+      0% { top: 0%; opacity: 0; }
+      50% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #00f3ff33;
+      border-radius: 3px;
+      border: 1px solid #00f3ff88;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f3ffaa;
+    }
+
+    /* Pulse Animations */
+    .pulse-fast {
+      animation: pulseAnim 1.2s infinite alternate;
+    }
+    @keyframes pulseAnim {
+      from { opacity: 0.3; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1.02); }
+    }
+
+    /* Glassmorphism Sci-Fi Card */
+    .sci-card {
+      background: rgba(10, 18, 28, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(0, 243, 255, 0.25);
+      transition: all 0.25s ease;
+    }
+    .sci-card:hover {
+      border-color: rgba(0, 243, 255, 0.7);
+      box-shadow: 0 0 15px rgba(0, 243, 255, 0.25);
+    }
+  </style>
+</head>
+<body class="flex justify-center items-center min-h-screen p-2 sm:p-4">
+
+  <!-- MAIN CHASSIS CONTAINER -->
+  <div class="chassis-frame w-full max-w-6xl rounded-3xl p-3 sm:p-6 text-cyan-400 relative overflow-hidden flex flex-col gap-4">
+
+    <!-- Screw Details at Corners -->
+    <div class="screw top-3 left-3"></div>
+    <div class="screw top-3 right-3"></div>
+    <div class="screw bottom-3 left-3"></div>
+    <div class="screw bottom-3 right-3"></div>
+
+    <!-- Laser Beam Effect -->
+    <div class="laser-beam"></div>
+
+    <!-- TOP VISOR HEADER -->
+    <header class="relative z-10 bg-slate-900/90 border border-cyan-500/50 rounded-2xl p-3 sm:p-4 flex flex-col md:flex-row items-center justify-between gap-3 shadow-lg">
+      
+      <!-- Top Cyan Neon Strip -->
+      <div class="absolute top-0 left-1/4 right-1/4 h-1 bg-cyan-400 shadow-[0_0_15px_#00f3ff] rounded-full"></div>
+
+      <!-- Left Branding -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-400 flex items-center justify-center text-cyan-300 shadow-[0_0_10px_#00f3ff55]">
+          <i class="fa-solid fa-microchip text-xl animate-pulse"></i>
+        </div>
+        <div>
+          <h1 class="font-hud text-lg sm:text-2xl font-black tracking-widest text-white glow-cyan flex items-center gap-2">
+            HALO <span class="text-cyan-400">//</span> MUSE
+          </h1>
+          <p class="font-hud text-xs tracking-wider text-slate-400">
+            RECRUIT OS <span class="text-cyan-400">•</span> JHOSS <span class="text-xs text-emerald-400 font-mono ml-2">[v3.8 ACTIVE]</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Central 4-slot Ventilation Visual -->
+      <div class="hidden lg:flex items-center gap-1.5 px-4 py-1.5 bg-black/60 rounded-lg border border-slate-700">
+        <div class="w-1.5 h-6 bg-cyan-500/40 rounded-sm"></div>
+        <div class="w-1.5 h-6 bg-cyan-500/60 rounded-sm"></div>
+        <div class="w-1.5 h-6 bg-cyan-500/80 rounded-sm"></div>
+        <div class="w-1.5 h-6 bg-cyan-400 rounded-sm shadow-[0_0_8px_#00f3ff]"></div>
+      </div>
+
+      <!-- Right Controls & Status Indicators -->
+      <div class="flex items-center gap-3 flex-wrap justify-center">
+        <!-- Audio Synthesizer Toggle -->
+        <button id="btnSoundToggle" onclick="toggleAudioFX()" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-cyan-500/40 text-xs font-hud text-cyan-300 hover:bg-cyan-950 hover:border-cyan-400 transition flex items-center gap-2">
+          <i id="audioIcon" class="fa-solid fa-volume-xmark text-slate-400"></i>
+          <span id="audioText">SONIDO: OFF</span>
+        </button>
+
+        <!-- System Reset Data Button -->
+        <button onclick="confirmResetData()" class="px-3 py-1.5 rounded-lg bg-red-950/60 border border-red-500/40 text-xs font-hud text-red-300 hover:bg-red-900/80 transition flex items-center gap-1.5" title="Reiniciar datos locales">
+          <i class="fa-solid fa-rotate-left"></i> REINIT
+        </button>
+      </div>
+    </header>
+
+    <!-- STATUS BAR / SUB-HEADER BADGES -->
+    <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
+      <div class="flex items-center gap-2 bg-emerald-950/40 border border-emerald-500/40 px-3 py-1.5 rounded-xl backdrop-blur">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="font-hud tracking-wider text-emerald-300">ENLACE HOLOGRÁFICO ACTIVO</span>
+      </div>
+
+      <div class="bg-amber-950/40 border border-amber-500/50 text-amber-300 font-hud tracking-wider px-3 py-1.5 rounded-xl border-orange-glow">
+        AREA 13 <span class="text-white">//</span> UNIDAD JHOSS
+      </div>
+
+      <div class="flex items-center gap-2 bg-slate-900/80 border border-slate-700 px-3 py-1.5 rounded-xl font-mono text-slate-300">
+        <i class="fa-solid fa-clock text-cyan-400"></i>
+        <span id="hudClock">00:00:00</span>
+      </div>
+    </div>
+
+    <!-- MAIN DISPLAY SCREEN FRAME (Central Holographic Viewport) -->
+    <main class="relative z-10 grid-bg border-2 border-cyan-500/60 rounded-2xl p-3 sm:p-5 min-h-[520px] backdrop-blur-md flex flex-col justify-between scanline-overlay shadow-inner">
+      
+      <!-- NAV TABS SELECTOR (Projector Menu Categories) -->
+      <nav class="flex items-center gap-2 overflow-x-auto pb-3 mb-4 border-b border-cyan-500/20 no-scrollbar">
+        <button onclick="switchTab('tab-recordatorios')" class="tab-btn active px-4 py-2 rounded-xl bg-cyan-950/90 border border-cyan-400 text-white font-hud text-xs tracking-wider transition shrink-0 flex items-center gap-2">
+          <i class="fa-solid fa-bell"></i> 1. RECORDATORIOS
+        </button>
+        <button onclick="switchTab('tab-importante')" class="tab-btn px-4 py-2 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-300 font-hud text-xs tracking-wider transition shrink-0 hover:border-cyan-500/50 flex items-center gap-2">
+          <i class="fa-solid fa-star"></i> 2. IMPORTANTE
+        </button>
+        <button onclick="switchTab('tab-juegos')" class="tab-btn px-4 py-2 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-300 font-hud text-xs tracking-wider transition shrink-0 hover:border-cyan-500/50 flex items-center gap-2">
+          <i class="fa-solid fa-gamepad"></i> 3. JUEGOS
+        </button>
+        <button onclick="switchTab('tab-consejos')" class="tab-btn px-4 py-2 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-300 font-hud text-xs tracking-wider transition shrink-0 hover:border-cyan-500/50 flex items-center gap-2">
+          <i class="fa-solid fa-newspaper"></i> 4. CONSEJOS & DIARIO
+        </button>
+        <button onclick="switchTab('tab-estilo')" class="tab-btn px-4 py-2 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-300 font-hud text-xs tracking-wider transition shrink-0 hover:border-cyan-500/50 flex items-center gap-2">
+          <i class="fa-solid fa-shirt"></i> 5. ESTILO & LOOKBOOK
+        </button>
+        <button onclick="switchTab('tab-productividad')" class="tab-btn px-4 py-2 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-300 font-hud text-xs tracking-wider transition shrink-0 hover:border-cyan-500/50 flex items-center gap-2">
+          <i class="fa-solid fa-car"></i> 6. TELEMETRÍA & UBER
+        </button>
+        <button onclick="switchTab('tab-proyectos')" class="tab-btn px-4 py-2 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-300 font-hud text-xs tracking-wider transition shrink-0 hover:border-cyan-500/50 flex items-center gap-2">
+          <i class="fa-solid fa-cubes"></i> 7. PROYECTOS & GPS
+        </button>
+      </nav>
+
+      <!-- TAB CONTENT CONTAINER -->
+      <div id="tabContentArea" class="flex-1">
+
+        <!-- TAB 1: RECORDATORIOS -->
+        <section id="tab-recordatorios" class="tab-pane flex flex-col gap-4">
+          <h2 class="font-hud text-lg text-cyan-300 flex items-center gap-2 border-b border-cyan-500/30 pb-2">
+            <i class="fa-solid fa-clock-rotate-left"></i> MONITOR DE CONDUCCIÓN & IMSS
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            
+            <!-- Driving Timer Widget -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-hud text-xs text-amber-400 tracking-wider"><i class="fa-solid fa-steering-wheel mr-1"></i> PAUSA DE CONDUCCIÓN (2H)</span>
+                <span id="driveBadge" class="text-xs px-2 py-0.5 rounded bg-amber-950 text-amber-300 font-mono border border-amber-500/40">STANDBY</span>
+              </div>
+              <p class="text-xs text-slate-300">Aviso automático tras 2 horas continuas de manejo en Fiat Mobi / Uber.</p>
+              
+              <div class="text-center py-3 bg-black/60 rounded-xl border border-slate-800">
+                <div id="driveTimerDisplay" class="font-hud text-3xl sm:text-4xl text-white tracking-widest glow-cyan">02:00:00</div>
+                <div class="text-[10px] font-mono text-slate-400 mt-1">TIEMPO RESTANTE HASTA DESCANSO OBLIGATORIO</div>
+              </div>
+
+              <div class="flex gap-2">
+                <button onclick="startDriveTimer()" class="flex-1 py-2 bg-emerald-900/60 border border-emerald-500/50 hover:bg-emerald-800 text-emerald-200 font-hud text-xs rounded-xl transition">
+                  <i class="fa-solid fa-play mr-1"></i> INICIAR
+                </button>
+                <button onclick="pauseDriveTimer()" class="flex-1 py-2 bg-amber-900/60 border border-amber-500/50 hover:bg-amber-800 text-amber-200 font-hud text-xs rounded-xl transition">
+                  <i class="fa-solid fa-pause mr-1"></i> PAUSAR
+                </button>
+                <button onclick="resetDriveTimer()" class="py-2 px-3 bg-slate-800 border border-slate-600 hover:bg-slate-700 text-slate-200 font-hud text-xs rounded-xl transition">
+                  <i class="fa-solid fa-rotate-left"></i>
+                </button>
+                <button onclick="testDriveAlert()" class="py-2 px-3 bg-cyan-950 border border-cyan-500/50 text-cyan-300 font-hud text-xs rounded-xl hover:bg-cyan-900 transition" title="Probar Alerta Visual/Sonora">
+                  <i class="fa-solid fa-bell"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- IMSS Insurance Coverage Widget -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-hud text-xs text-emerald-400 tracking-wider"><i class="fa-solid fa-hospital-user mr-1"></i> COBERTURA SEGURO SOCIAL IMSS</span>
+                <span id="imssStatusBadge" class="text-xs px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 font-mono border border-emerald-500/40">CALCULANDO</span>
+              </div>
+              <p class="text-xs text-slate-300">Medidor de cumplimiento de cuota mínima mensual para cobertura del IMSS.</p>
+
+              <div class="space-y-2 bg-black/40 p-3 rounded-xl border border-slate-800">
+                <div class="flex justify-between text-xs">
+                  <span class="text-slate-400">Monto acumulado actual:</span>
+                  <input type="number" id="imssCurrentInput" value="3850" oninput="updateImssCoverage()" class="w-24 bg-slate-900 border border-cyan-500/40 text-cyan-300 text-right px-2 py-0.5 rounded font-mono text-xs focus:outline-none">
+                </div>
+                <div class="flex justify-between text-xs">
+                  <span class="text-slate-400">Meta requerida mensual:</span>
+                  <span class="text-white font-mono">$4,200.00 MXN</span>
+                </div>
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden p-0.5 border border-slate-700">
+                  <div id="imssProgressBar" class="bg-gradient-to-r from-cyan-500 to-emerald-400 h-full rounded-full transition-all duration-500" style="width: 91%;"></div>
+                </div>
+                <div class="flex justify-between text-[11px] font-mono">
+                  <span id="imssPercentText" class="text-cyan-300">91.6% Cobertura</span>
+                  <span id="imssRemainingText" class="text-amber-400">Faltan $350.00</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs pt-1">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="chkImssVerified" onchange="saveCheckState(this)" class="accent-cyan-400 rounded">
+                  <span class="text-slate-300">Validado en plataforma SAT / IMSS</span>
+                </label>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- TAB 2: COSAS IMPORTANTES -->
+        <section id="tab-importante" class="tab-pane hidden flex flex-col gap-4">
+          <h2 class="font-hud text-lg text-cyan-300 flex items-center gap-2 border-b border-cyan-500/30 pb-2">
+            <i class="fa-solid fa-list-check"></i> COSAS IMPORTANTES & GESTIÓN
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <!-- Daily Personality Quiz -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-hud text-xs text-cyan-300"><i class="fa-solid fa-brain mr-1"></i> CUESTIONARIO DIARIO JHOSS</span>
+                <span class="text-[10px] px-2 py-0.5 bg-cyan-950 border border-cyan-500/40 text-cyan-300 rounded font-mono">1 POR DÍA</span>
+              </div>
+              <div id="quizContainer" class="bg-black/50 p-3 rounded-xl border border-slate-800 min-h-[110px] flex flex-col justify-between">
+                <p id="quizQuestion" class="text-xs text-white font-medium">Cargando pregunta de personalidad de hoy...</p>
+                <div id="quizOptions" class="grid grid-cols-1 gap-1.5 mt-2"></div>
+              </div>
+              <button onclick="loadNewPersonalityQuiz()" class="w-full py-2 bg-cyan-950 border border-cyan-500/50 hover:bg-cyan-900 text-cyan-200 font-hud text-xs rounded-xl transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-arrows-rotate"></i> GENERAR NUEVA PREGUNTA DIARIA
+              </button>
+            </div>
+
+            <!-- Savings Goal & Expense Trimmer -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-hud text-xs text-amber-400"><i class="fa-solid fa-piggy-bank mr-1"></i> META DE AHORRO & RECORTE</span>
+                <span class="text-[10px] px-2 py-0.5 bg-amber-950 border border-amber-500/40 text-amber-300 rounded font-mono">FINANZAS</span>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="text-slate-400 block text-[10px]">META AHORRO ($):</label>
+                    <input type="number" id="savingsGoalInput" value="5000" oninput="calculateSavingsTrim()" class="w-full bg-slate-900 border border-cyan-500/40 text-cyan-300 px-2 py-1 rounded font-mono">
+                  </div>
+                  <div>
+                    <label class="text-slate-400 block text-[10px]">GASTO ACTUAL ($):</label>
+                    <input type="number" id="currentSpendInput" value="5800" oninput="calculateSavingsTrim()" class="w-full bg-slate-900 border border-amber-500/40 text-amber-300 px-2 py-1 rounded font-mono">
+                  </div>
+                </div>
+                <div id="trimAdvisorResult" class="p-2.5 rounded-lg bg-amber-950/40 border border-amber-500/40 text-amber-200 text-xs font-mono">
+                  Diagnosticando desviación de presupuesto...
+                </div>
+              </div>
+            </div>
+
+            <!-- Fiat Mobi Verification Widget -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-hud text-xs text-cyan-300"><i class="fa-solid fa-car-side mr-1"></i> VERIFICACIÓN FIAT MOBI</span>
+                <span class="text-[10px] px-2 py-0.5 bg-cyan-950 border border-cyan-500/40 text-cyan-300 rounded font-mono">ENGOMADO ROSA</span>
+              </div>
+              <div class="bg-black/50 p-3 rounded-xl border border-slate-800 space-y-1.5 text-xs">
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Periodo límite:</span>
+                  <span class="text-white font-mono">Segundo Semestre</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Días restantes:</span>
+                  <span id="verifCountdown" class="text-emerald-400 font-mono font-bold">42 DÍAS</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-slate-400">Cita agendada:</span>
+                  <input type="checkbox" id="chkVietificated" onchange="saveCheckState(this)" class="accent-cyan-400">
+                </div>
+              </div>
+            </div>
+
+            <!-- Uber Monthly Coverage & Net Profit -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-hud text-xs text-emerald-400"><i class="fa-solid fa-chart-line mr-1"></i> COBERURA UBER MENSUAL</span>
+                <span class="text-[10px] px-2 py-0.5 bg-emerald-950 border border-emerald-500/40 text-emerald-300 rounded font-mono">CUBIERTO</span>
+              </div>
+              <div class="bg-black/50 p-3 rounded-xl border border-slate-800 space-y-1.5 text-xs font-mono">
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Ingreso Uber Bruto:</span>
+                  <span class="text-emerald-300">$18,450.00</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Gastos Gasolina/Mant.:</span>
+                  <span class="text-red-400">-$5,200.00</span>
+                </div>
+                <div class="border-t border-slate-800 pt-1 flex justify-between font-bold">
+                  <span class="text-white">Ganancia Neta Libres:</span>
+                  <span class="text-cyan-300">$13,250.00</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- TAB 3: JUEGOS -->
+        <section id="tab-juegos" class="tab-pane hidden flex flex-col gap-4">
+          <h2 class="font-hud text-lg text-cyan-300 flex items-center gap-2 border-b border-cyan-500/30 pb-2">
+            <i class="fa-solid fa-gamepad"></i> ARCADE HUD & CRUCIGRAMA DIARIO
+          </h2>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            
+            <!-- GAME 1: JHOSS CATCH -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-hud text-xs text-cyan-300"><i class="fa-solid fa-bolt mr-1"></i> JHOSS CATCH (MINI ARCADE)</span>
+                <span id="gameScore" class="font-mono text-xs px-2.5 py-0.5 bg-cyan-950 border border-cyan-500/40 text-cyan-300 rounded">SCORE: 0</span>
+              </div>
+
+              <!-- Game Canvas Container -->
+              <div class="relative w-full h-56 bg-black/90 rounded-xl border border-cyan-500/40 overflow-hidden flex items-center justify-center">
+                <canvas id="catchCanvas" class="w-full h-full block cursor-pointer"></canvas>
+                <div id="gameStartOverlay" class="absolute inset-0 bg-slate-950/80 backdrop-blur flex flex-col items-center justify-center gap-2">
+                  <p class="font-hud text-sm text-white">RECOLECTA NODOS CIAN // EVITA PELIGROS</p>
+                  <button onclick="startCatchGame()" class="px-5 py-2 bg-cyan-500 text-black font-hud text-xs font-bold rounded-xl hover:bg-cyan-400 transition shadow-[0_0_15px_#00f3ff]">
+                    INICIAR JUEGO
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex justify-between items-center text-xs text-slate-400">
+                <span>Controles: Toca o usa las flechas &larr; &rarr;</span>
+                <span class="text-cyan-400 font-mono">Atrapa: ⚡ | Evita: ⚠️</span>
+              </div>
+            </div>
+
+            <!-- GAME 2: CRUCIGRAMA DIARIO -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-hud text-xs text-amber-400"><i class="fa-solid fa-border-all mr-1"></i> CRUCIGRAMA DIARIO TECH</span>
+                <span class="text-[10px] px-2 py-0.5 bg-amber-950 border border-amber-500/40 text-amber-300 rounded font-mono">ACTUALIZADO HOY</span>
+              </div>
+              
+              <!-- Crossword Grid Visual -->
+              <div class="bg-black/60 p-3 rounded-xl border border-slate-800 flex flex-col gap-2">
+                <div id="crosswordGrid" class="grid grid-cols-5 gap-1.5 w-fit mx-auto">
+                  <!-- Generated via JS -->
+                </div>
+                <div class="text-[11px] text-slate-300 space-y-1 mt-2 border-t border-slate-800 pt-2 font-mono">
+                  <p><strong class="text-cyan-400">1 HORIZ:</strong> Auto utilitario económico Fiat (4 letras)</p>
+                  <p><strong class="text-cyan-400">2 VERT:</strong> Plataforma de movilidad (4 letras)</p>
+                </div>
+              </div>
+              
+              <button onclick="checkCrosswordSolution()" class="w-full py-2 bg-amber-950 border border-amber-500/50 hover:bg-amber-900 text-amber-200 font-hud text-xs rounded-xl transition">
+                VALIDAR CRUCIGRAMA DIARIO
+              </button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- TAB 4: CONSEJOS & DIARIO -->
+        <section id="tab-consejos" class="tab-pane hidden flex flex-col gap-4">
+          <h2 class="font-hud text-lg text-cyan-300 flex items-center gap-2 border-b border-cyan-500/30 pb-2">
+            <i class="fa-solid fa-newspaper"></i> RESUMEN MATUTINO & GENERADOR PODCAST
+          </h2>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+            <!-- MORNING NEWSPAPER HUD -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col gap-3">
+              <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+                <span class="font-hud text-sm text-white tracking-widest">EL DIARIO DE JHOSS</span>
+                <span class="text-[10px] font-mono text-cyan-400">EDICIÓN MATUTINA</span>
+              </div>
+              
+              <div class="bg-black/40 p-3 rounded-xl border border-slate-800 space-y-2 text-xs">
+                <div class="flex items-center justify-between text-amber-300 font-mono">
+                  <span><i class="fa-solid fa-cloud-sun"></i> CDMX / EDO MEX: 22°C Soleado</span>
+                  <span>TRÁFICO: MODERADO</span>
+                </div>
+                <h3 class="font-hud text-cyan-300 text-xs">TITULAR: "RUTAS OPTIMIZADAS EN SECTOR NORTE PARA HOY"</h3>
+                <p class="text-slate-300 text-[11px] leading-relaxed">
+                  Se registra alta demanda en horarios pico. Recuerda tomar la pausa programada de manejo a las 2 horas de servicio. Cobertura IMSS en rango seguro.
+                </p>
+              </div>
+            </div>
+
+            <!-- PODCAST RESEARCH GENERATOR -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-hud text-xs text-cyan-300"><i class="fa-solid fa-podcast mr-1"></i> GENERADOR DE PODCAST RECURRENTE</span>
+                <span class="text-[10px] px-2 py-0.5 bg-cyan-950 border border-cyan-500/40 text-cyan-300 rounded font-mono">IA INVESTIGACIÓN</span>
+              </div>
+
+              <div class="space-y-2">
+                <label class="text-xs text-slate-300">Ingresa un tema de investigación:</label>
+                <div class="flex gap-2">
+                  <input type="text" id="podcastTopicInput" placeholder="Ej: Inteligencia Artificial en Autos Utilitarios" class="flex-1 bg-slate-900 border border-cyan-500/40 text-cyan-300 px-3 py-1.5 rounded-xl text-xs focus:outline-none">
+                  <button onclick="generatePodcastScript()" class="px-4 py-1.5 bg-cyan-500 text-black font-hud text-xs font-bold rounded-xl hover:bg-cyan-400 transition">
+                    GENERAR
+                  </button>
+                </div>
+              </div>
+
+              <div id="podcastOutput" class="bg-black/60 p-3 rounded-xl border border-slate-800 text-xs font-mono text-slate-300 min-h-[90px] overflow-y-auto max-h-36">
+                Ingresa un tema arriba para proyectar la estructura completa del episodio...
+              </div>
+            </div>
+
+            <!-- INBOX CLASSIFIER -->
+            <div class="sci-card p-4 rounded-2xl lg:col-span-2 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-hud text-xs text-cyan-300"><i class="fa-solid fa-inbox mr-1"></i> CLASIFICADOR DE BANDEJA PRIORIARIA</span>
+                <div class="flex gap-1 text-[10px]">
+                  <button onclick="filterInbox('all')" class="px-2 py-0.5 rounded bg-cyan-950 border border-cyan-400 text-cyan-300">TODOS</button>
+                  <button onclick="filterInbox('finanzas')" class="px-2 py-0.5 rounded bg-slate-900 text-slate-400 hover:text-white">FINANZAS</button>
+                  <button onclick="filterInbox('uber')" class="px-2 py-0.5 rounded bg-slate-900 text-slate-400 hover:text-white">UBER</button>
+                </div>
+              </div>
+
+              <div id="inboxList" class="space-y-2 text-xs font-mono">
+                <!-- Dynamic Items -->
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- TAB 5: ESTILO & LOOKBOOK -->
+        <section id="tab-estilo" class="tab-pane hidden flex flex-col gap-4">
+          <h2 class="font-hud text-lg text-cyan-300 flex items-center gap-2 border-b border-cyan-500/30 pb-2">
+            <i class="fa-solid fa-shirt"></i> LOOKBOOK & PERFIL DE COMPRAS
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Material 1: Fibra de Carbono 3K -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col gap-2">
+              <div class="w-full h-24 rounded-xl border border-slate-700 bg-gradient-to-br from-slate-900 via-black to-slate-800 flex items-center justify-center shadow-inner">
+                <span class="font-hud text-xs text-slate-300">FIBRA CARBONO 3K MATE</span>
+              </div>
+              <h3 class="font-hud text-xs text-cyan-300">Estilo Cyber-Techwear</h3>
+              <p class="text-[11px] text-slate-300">Chamarra táctica impermeable con parches reflectantes cyan y acentos industriales urbanos.</p>
+            </div>
+
+            <!-- Material 2: Dorado Champán -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col gap-2">
+              <div class="w-full h-24 rounded-xl border border-amber-500/50 bg-gradient-to-br from-amber-950/60 via-amber-900/30 to-black flex items-center justify-center shadow-inner">
+                <span class="font-hud text-xs text-amber-300">DORADO CHAMPÁN CEPILLADO</span>
+              </div>
+              <h3 class="font-hud text-xs text-amber-300">Accesorios & Relojería</h3>
+              <p class="text-[11px] text-slate-300">Cronógrafo con bisel titanio-champán y correas ultra resistores de silicona vulcanizada.</p>
+            </div>
+
+            <!-- Material 3: Cobre-Negro Urban -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col gap-2">
+              <div class="w-full h-24 rounded-xl border border-orange-600/50 bg-gradient-to-br from-orange-950/60 via-black to-slate-900 flex items-center justify-center shadow-inner">
+                <span class="font-hud text-xs text-orange-400">COBRE-NEGRO INDUSTRIAL</span>
+              </div>
+              <h3 class="font-hud text-xs text-orange-400">Calzado Minimal Mech</h3>
+              <p class="text-[11px] text-slate-300">Tenis ergonomía urbana con suela de alta tracción y refuerzo termoplástico.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: TELEMETRÍA FIAT MOBI & UBER -->
+        <section id="tab-productividad" class="tab-pane hidden flex flex-col gap-4">
+          <h2 class="font-hud text-lg text-cyan-300 flex items-center gap-2 border-b border-cyan-500/30 pb-2">
+            <i class="fa-solid fa-gauge-high"></i> TELEMETRÍA FIAT MOBI & REGISTRO FINANCIERO
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            
+            <!-- Fuel Calibrator Fiat Mobi -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-hud text-xs text-cyan-300"><i class="fa-solid fa-gas-pump mr-1"></i> CALIBRADOR CONSUMO MOBI</span>
+                <span class="text-[10px] px-2 py-0.5 bg-cyan-950 border border-cyan-500/40 text-cyan-300 rounded font-mono">TANQUE 47 L</span>
+              </div>
+
+              <div class="space-y-2 text-xs">
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="text-slate-400 block text-[10px]">KM RECORRIDOS:</label>
+                    <input type="number" id="kmDrivenInput" value="480" oninput="calculateFuelEfficiency()" class="w-full bg-slate-900 border border-cyan-500/40 text-cyan-300 px-2 py-1 rounded font-mono">
+                  </div>
+                  <div>
+                    <label class="text-slate-400 block text-[10px]">LITROS CARGADOS:</label>
+                    <input type="number" id="litersInput" value="31" oninput="calculateFuelEfficiency()" class="w-full bg-slate-900 border border-cyan-500/40 text-cyan-300 px-2 py-1 rounded font-mono">
+                  </div>
+                </div>
+
+                <div id="fuelEfficiencyResult" class="p-2.5 rounded-lg bg-black/60 border border-cyan-500/40 text-cyan-300 font-mono text-xs">
+                  Rendimiento: 15.48 KM/L (Rango Óptimo 14-17 km/L)
+                </div>
+              </div>
+            </div>
+
+            <!-- Non-Uber Extra Income Logger -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-hud text-xs text-emerald-400"><i class="fa-solid fa-wallet mr-1"></i> INGRESOS EXTRA (DIDI / INDRIVE / EFECTIVO)</span>
+                <span class="text-[10px] px-2 py-0.5 bg-emerald-950 border border-emerald-500/40 text-emerald-300 rounded font-mono">AJUSTE</span>
+              </div>
+
+              <div class="space-y-2 text-xs">
+                <div class="flex gap-2">
+                  <input type="text" id="extraIncomeSource" placeholder="Plataforma / Cliente" class="flex-1 bg-slate-900 border border-slate-700 text-white px-2 py-1 rounded">
+                  <input type="number" id="extraIncomeAmount" placeholder="Monto $" class="w-24 bg-slate-900 border border-slate-700 text-emerald-400 px-2 py-1 rounded font-mono">
+                  <button onclick="addExtraIncome()" class="px-3 py-1 bg-emerald-900 border border-emerald-500/50 text-emerald-200 font-hud text-xs rounded hover:bg-emerald-800">
+                    +
+                  </button>
+                </div>
+                <div id="extraIncomeList" class="bg-black/50 p-2 rounded-lg border border-slate-800 space-y-1 font-mono text-[11px] max-h-24 overflow-y-auto">
+                  <!-- Dynamic Income List -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Price Drop Refund Tracker -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-hud text-xs text-amber-400"><i class="fa-solid fa-tag mr-1"></i> RASTREADOR REEMBOLSO CAÍDA DE PRECIO</span>
+                <span class="text-[10px] px-2 py-0.5 bg-amber-950 border border-amber-500/40 text-amber-300 rounded font-mono">AHORRO</span>
+              </div>
+              <div class="space-y-1.5 text-xs">
+                <p class="text-slate-300">Artículo: Refacción Soporte Fiat Mobi</p>
+                <div class="flex justify-between font-mono text-[11px]">
+                  <span>Precio compra: $1,450.00</span>
+                  <span class="text-emerald-400">Precio actual: $1,190.00</span>
+                </div>
+                <div class="p-2 bg-emerald-950/40 border border-emerald-500/40 rounded text-emerald-300 font-mono text-[11px]">
+                  ¡Reembolso elegible de $260.00 MXN! Solicitud enviada a tienda.
+                </div>
+              </div>
+            </div>
+
+            <!-- First Day Uber Milestone -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-hud text-xs text-cyan-300"><i class="fa-solid fa-calendar-day mr-1"></i> REGISTRO PRIMER DÍA EN UBER</span>
+                <span class="text-[10px] px-2 py-0.5 bg-cyan-950 border border-cyan-500/40 text-cyan-300 rounded font-mono">HITO</span>
+              </div>
+              <div class="bg-black/50 p-3 rounded-xl border border-slate-800 space-y-1 text-xs font-mono">
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Fecha de inicio guardada:</span>
+                  <span class="text-white">15 de Marzo, 2024</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Días activos acumulados:</span>
+                  <span id="daysActiveCounter" class="text-cyan-300 font-bold">982 DÍAS</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- TAB 7: PROYECTOS PERSONALES & GPS -->
+        <section id="tab-proyectos" class="tab-pane hidden flex flex-col gap-4">
+          <h2 class="font-hud text-lg text-cyan-300 flex items-center gap-2 border-b border-cyan-500/30 pb-2">
+            <i class="fa-solid fa-cubes"></i> PROYECTOS PERSONALES & AZAYO GPS
+          </h2>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            
+            <!-- Web Replicator Concept -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-hud text-xs text-cyan-300"><i class="fa-solid fa-globe mr-1"></i> REPLICADOR WEB CONCEPTO</span>
+                <span class="text-[10px] px-2 py-0.5 bg-cyan-950 border border-cyan-500/40 text-cyan-300 rounded font-mono">HUD CLONE</span>
+              </div>
+              <div class="space-y-2">
+                <input type="url" id="webReplicateUrl" placeholder="Pega URL (ej: https://ejemplo.com)" class="w-full bg-slate-900 border border-cyan-500/40 text-cyan-300 px-3 py-1.5 rounded-xl text-xs focus:outline-none">
+                <button onclick="generateWebReplication()" class="w-full py-2 bg-cyan-950 border border-cyan-500/50 hover:bg-cyan-900 text-cyan-200 font-hud text-xs rounded-xl transition">
+                  GENERAR VERSIÓN HUD PROPIA
+                </button>
+              </div>
+              <div id="webReplicatePreview" class="bg-black/60 p-3 rounded-xl border border-slate-800 text-[11px] font-mono text-slate-400 min-h-[70px]">
+                Esperando dirección web...
+              </div>
+            </div>
+
+            <!-- Room 3D Mesh Generator Simulator -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-hud text-xs text-amber-400"><i class="fa-solid fa-cube mr-1"></i> HABITACIÓN 3D WIREFRAME</span>
+                <span class="text-[10px] px-2 py-0.5 bg-amber-950 border border-amber-500/40 text-amber-300 rounded font-mono">3D CANVAS</span>
+              </div>
+              <div class="relative w-full h-36 bg-black rounded-xl border border-amber-500/40 overflow-hidden">
+                <canvas id="room3dCanvas" class="w-full h-full block cursor-grab"></canvas>
+              </div>
+              <div class="flex justify-between items-center text-[10px] text-slate-400">
+                <span>Arrastra con mouse/touch para rotar malla</span>
+                <button onclick="reset3DMesh()" class="text-amber-400 hover:underline">Reiniciar vista</button>
+              </div>
+            </div>
+
+            <!-- AZAYO Real GPS Telemetry -->
+            <div class="sci-card p-4 rounded-2xl flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-hud text-xs text-emerald-400"><i class="fa-solid fa-location-crosshairs mr-1"></i> TELEMETRÍA GPS AZAYO</span>
+                <span id="gpsStatusBadge" class="text-[10px] px-2 py-0.5 bg-emerald-950 border border-emerald-500/40 text-emerald-300 rounded font-mono">DESCONECTADO</span>
+              </div>
+              <div class="bg-black/60 p-3 rounded-xl border border-slate-800 space-y-1.5 text-xs font-mono">
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Latitud:</span>
+                  <span id="gpsLat" class="text-white">--.------</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Longitud:</span>
+                  <span id="gpsLng" class="text-white">--.------</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Velocidad actual:</span>
+                  <span id="gpsSpeed" class="text-emerald-400 font-bold">0 KM/H</span>
+                </div>
+              </div>
+              <button onclick="toggleGpsTracking()" id="btnGpsToggle" class="w-full py-2 bg-emerald-900/60 border border-emerald-500/50 hover:bg-emerald-800 text-emerald-200 font-hud text-xs rounded-xl transition">
+                CONECTAR GPS REAL
+              </button>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- LOWER CONSOLE BASE ("PROYECTOR TÁCTIL • SYS-GRID") -->
+    <footer class="relative z-10 bg-slate-900/95 border-2 border-cyan-500/50 rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4 shadow-2xl">
+      
+      <!-- Left Red LED Indicator Bank (Flickering) -->
+      <div class="flex items-center gap-2 px-3 py-1.5 bg-black/70 rounded-xl border border-red-900/60">
+        <span class="w-3 h-3 rounded-full bg-red-500 shadow-[0_0_10px_#ff2a55] animate-pulse"></span>
+        <span class="w-3 h-3 rounded-full bg-red-600 shadow-[0_0_8px_#ff2a55]"></span>
+        <span class="font-hud text-[10px] text-red-400 tracking-wider">SEC-RED</span>
+      </div>
+
+      <!-- Center Touch Projector Label & Interactive Buttons -->
+      <div class="flex flex-col items-center gap-2">
+        <div class="px-6 py-2 bg-cyan-950/80 border border-cyan-400 rounded-xl shadow-[0_0_15px_rgba(0,243,255,0.3)] text-center">
+          <span class="font-hud text-xs sm:text-sm text-cyan-300 font-bold tracking-widest glow-cyan">
+            PROYECTOR TÁCTIL <span class="text-white">•</span> SYS-GRID
+          </span>
+        </div>
+        <span class="font-hud text-[10px] text-slate-400 tracking-widest">
+          WILDSTAR <span class="text-cyan-400">//</span> MUSE-HUD
+        </span>
+      </div>
+
+      <!-- Right Blue LED Indicator Bank -->
+      <div class="flex items-center gap-2 px-3 py-1.5 bg-black/70 rounded-xl border border-blue-900/60">
+        <span class="font-hud text-[10px] text-blue-400 tracking-wider">SYS-BLUE</span>
+        <span class="w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_10px_#00f3ff]"></span>
+        <span class="w-3 h-3 rounded-full bg-blue-500 shadow-[0_0_8px_#0066ff] animate-pulse"></span>
+      </div>
+
+    </footer>
+
+  </div>
+
+  <!-- HUD NOTIFICATION MODAL -->
+  <div id="hudModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="sci-card w-full max-w-md rounded-2xl p-5 border-2 border-cyan-400 flex flex-col gap-4 shadow-[0_0_30px_rgba(0,243,255,0.4)]">
+      <div class="flex justify-between items-center border-b border-cyan-500/30 pb-2">
+        <h3 id="modalTitle" class="font-hud text-base text-cyan-300 flex items-center gap-2">
+          <i class="fa-solid fa-triangle-exclamation text-amber-400"></i> ALERTA HUD
+        </h3>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <p id="modalBody" class="text-xs text-slate-200 font-mono leading-relaxed">
+        Mensaje del sistema...
+      </p>
+      <button onclick="closeModal()" class="w-full py-2 bg-cyan-500 text-black font-hud text-xs font-bold rounded-xl hover:bg-cyan-400 transition">
+        CONFIRMAR Y CERRAR
+      </button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT SYSTEM ENGINE -->
+  <script>
+    /* ==========================================================================
+       1. WEB AUDIO API SYNTHESIZER (HUD Sound Effects)
+       ========================================================================== */
+    let audioCtx = null;
+    let audioEnabled = false;
+
+    function toggleAudioFX() {
+      audioEnabled = !audioEnabled;
+      const btn = document.getElementById('btnSoundToggle');
+      const icon = document.getElementById('audioIcon');
+      const text = document.getElementById('audioText');
+
+      if (audioEnabled) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        icon.className = 'fa-solid fa-volume-high text-cyan-400';
+        text.textContent = 'SONIDO: ON';
+        btn.classList.add('border-cyan-400', 'bg-cyan-950');
+        playSynthBeep(880, 'sine', 0.1);
+      } else {
+        icon.className = 'fa-solid fa-volume-xmark text-slate-400';
+        text.textContent = 'SONIDO: OFF';
+        btn.classList.remove('border-cyan-400', 'bg-cyan-950');
+      }
+    }
+
+    function playSynthBeep(freq = 600, type = 'sine', duration = 0.08) {
+      if (!audioEnabled || !audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) { console.error(e); }
+    }
+
+    /* ==========================================================================
+       2. TAB NAVIGATION & MODAL MANAGEMENT
+       ========================================================================== */
+    function switchTab(tabId) {
+      playSynthBeep(700, 'triangle', 0.05);
+
+      // Update button states
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-cyan-950/90', 'border-cyan-400', 'text-white');
+        btn.classList.add('bg-slate-900/80', 'border-slate-700', 'text-slate-300');
+      });
+
+      // Highlight active button
+      event.currentTarget.classList.add('active', 'bg-cyan-950/90', 'border-cyan-400', 'text-white');
+      event.currentTarget.classList.remove('bg-slate-900/80', 'border-slate-700', 'text-slate-300');
+
+      // Hide all panes
+      document.querySelectorAll('.tab-pane').forEach(pane => {
+        pane.classList.add('hidden');
+      });
+
+      // Show selected tab
+      const targetPane = document.getElementById(tabId);
+      if (targetPane) {
+        targetPane.classList.remove('hidden');
+      }
+    }
+
+    function showModal(title, body) {
+      document.getElementById('modalTitle').innerHTML = title;
+      document.getElementById('modalBody').innerHTML = body;
+      document.getElementById('hudModal').classList.remove('hidden');
+      playSynthBeep(440, 'sawtooth', 0.3);
+    }
+
+    function closeModal() {
+      document.getElementById('hudModal').classList.add('hidden');
+      playSynthBeep(600, 'sine', 0.05);
+    }
+
+    /* ==========================================================================
+       3. CLOCK & DRIVING TIMER LOGIC
+       ========================================================================== */
+    function updateHUDClock() {
+      const now = new Date();
+      const timeStr = now.toTimeString().split(' ')[0];
+      document.getElementById('hudClock').textContent = timeStr;
+    }
+    setInterval(updateHUDClock, 1000);
+    updateHUDClock();
+
+    let driveSecondsLeft = 7200; // 2 hours
+    let driveTimerInterval = null;
+
+    function formatTime(secs) {
+      const h = Math.floor(secs / 3600).toString().padStart(2, '0');
+      const m = Math.floor((secs % 3600) / 60).toString().padStart(2, '0');
+      const s = (secs % 60).toString().padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function startDriveTimer() {
+      playSynthBeep(800, 'sine', 0.1);
+      if (driveTimerInterval) return;
+      document.getElementById('driveBadge').textContent = 'EN RUTA';
+      document.getElementById('driveBadge').className = 'text-xs px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 font-mono border border-emerald-500/40 animate-pulse';
+
+      driveTimerInterval = setInterval(() => {
+        if (driveSecondsLeft > 0) {
+          driveSecondsLeft--;
+          document.getElementById('driveTimerDisplay').textContent = formatTime(driveSecondsLeft);
+        } else {
+          pauseDriveTimer();
+          testDriveAlert();
+        }
+      }, 1000);
+    }
+
+    function pauseDriveTimer() {
+      playSynthBeep(500, 'sine', 0.1);
+      clearInterval(driveTimerInterval);
+      driveTimerInterval = null;
+      document.getElementById('driveBadge').textContent = 'PAUSADO';
+      document.getElementById('driveBadge').className = 'text-xs px-2 py-0.5 rounded bg-amber-950 text-amber-300 font-mono border border-amber-500/40';
+    }
+
+    function resetDriveTimer() {
+      playSynthBeep(400, 'sine', 0.1);
+      pauseDriveTimer();
+      driveSecondsLeft = 7200;
+      document.getElementById('driveTimerDisplay').textContent = '02:00:00';
+      document.getElementById('driveBadge').textContent = 'STANDBY';
+    }
+
+    function testDriveAlert() {
+      showModal(
+        '<i class="fa-solid fa-mug-hot text-amber-400"></i> ALERTA DE PAUSA OBLIGATORIA',
+        'Has cumplido <strong>2 HORAS CONTINUAS DE CONDUCCIÓN</strong>. Por tu seguridad y la de tu Fiat Mobi, estaciona el vehículo en una zona segura y descansa 15 minutos.'
+      );
+    }
+
+    /* ==========================================================================
+       4. IMSS COVERAGE CALCULATOR
+       ========================================================================== */
+    function updateImssCoverage() {
+      const input = parseFloat(document.getElementById('imssCurrentInput').value) || 0;
+      const target = 4200;
+      const percent = Math.min(100, Math.max(0, (input / target) * 100)).toFixed(1);
+      const remaining = Math.max(0, target - input);
+
+      document.getElementById('imssProgressBar').style.width = percent + '%';
+      document.getElementById('imssPercentText').textContent = `${percent}% Cobertura`;
+      document.getElementById('imssRemainingText').textContent = remaining > 0 ? `Faltan $${remaining.toFixed(2)}` : '¡Meta Cumplida!';
+      
+      const badge = document.getElementById('imssStatusBadge');
+      if (percent >= 100) {
+        badge.textContent = 'CUBIERTO 100%';
+        badge.className = 'text-xs px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 font-mono border border-emerald-500/40';
+      } else {
+        badge.textContent = 'EN PROGRESO';
+        badge.className = 'text-xs px-2 py-0.5 rounded bg-amber-950 text-amber-300 font-mono border border-amber-500/40';
+      }
+    }
+
+    /* ==========================================================================
+       5. SAVINGS & EXPENSE TRIMMING ADVISOR
+       ========================================================================== */
+    function calculateSavingsTrim() {
+      const goal = parseFloat(document.getElementById('savingsGoalInput').value) || 0;
+      const spend = parseFloat(document.getElementById('currentSpendInput').value) || 0;
+      const advisor = document.getElementById('trimAdvisorResult');
+
+      if (spend > goal) {
+        const diff = spend - goal;
+        advisor.className = "p-2.5 rounded-lg bg-red-950/40 border border-red-500/40 text-red-200 text-xs font-mono";
+        advisor.innerHTML = `⚠️ <strong>Desviación detectada:</strong> Exceso de $${diff.toFixed(2)} MXN.<br>💡 <strong>Recomendación:</strong> Reducir compras de café/gastos hormiga en ruta en $${(diff/30).toFixed(2)}/día.`;
+      } else {
+        advisor.className = "p-2.5 rounded-lg bg-emerald-950/40 border border-emerald-500/40 text-emerald-200 text-xs font-mono";
+        advisor.innerHTML = `✅ <strong>Presupuesto Óptimo:</strong> Vas por buen camino. Excedente proyectado: $${(goal - spend).toFixed(2)} MXN.`;
+      }
+    }
+    calculateSavingsTrim();
+
+    /* ==========================================================================
+       6. DAILY PERSONALITY QUIZ GENERATOR
+       ========================================================================== */
+    const quizQuestions = [
+      { q: "¿Cómo reaccionas ante un congestionamiento vial en hora pico?", options: ["Busco ruta alternativa en Waze", "Mantengo la calma escuchando podcast", "Aprovecho para revisar pendientes"] },
+      { q: "¿Cuál es tu estrategia prioritaria al iniciar tu jornada de Uber?", options: ["Cubrir primero la cuota fija diaria", "Buscar zonas de alta demanda", "Manejar a ritmo constante y seguro"] },
+      { q: "¿Cómo organizas tus metas de ahorro mensuales?", options: ["Apartado automático diario", "Transferencia fija al inicio de mes", "Revisión constante de excedentes"] }
+    ];
+
+    function loadNewPersonalityQuiz() {
+      playSynthBeep(650, 'sine', 0.08);
+      const randomQ = quizQuestions[Math.floor(Math.random() * quizQuestions.length)];
+      document.getElementById('quizQuestion').textContent = randomQ.q;
+      const optsContainer = document.getElementById('quizOptions');
+      optsContainer.innerHTML = '';
+
+      randomQ.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'text-left px-3 py-1.5 rounded bg-slate-900 border border-slate-700 hover:border-cyan-400 text-slate-300 hover:text-white transition text-xs font-mono';
+        btn.textContent = `${idx + 1}. ${opt}`;
+        btn.onclick = () => {
+          playSynthBeep(900, 'sine', 0.1);
+          showModal('<i class="fa-solid fa-chart-pie text-cyan-400"></i> PERFIL ANALIZADO', `Respuesta registrada: "<em>${opt}</em>". Perfil adaptativo actualizado en el tablero.`);
+        };
+        optsContainer.appendChild(btn);
+      });
+    }
+    loadNewPersonalityQuiz();
+
+    /* ==========================================================================
+       7. MINI-GAME: JHOSS CATCH (Canvas Arcade)
+       ========================================================================== */
+    let catchCanvas, catchCtx;
+    let gameLoopId = null;
+    let playerX = 150;
+    let score = 0;
+    let items = [];
+
+    function initCatchGame() {
+      catchCanvas = document.getElementById('catchCanvas');
+      catchCtx = catchCanvas.getContext('2d');
+      catchCanvas.width = catchCanvas.clientWidth;
+      catchCanvas.height = catchCanvas.clientHeight;
+
+      playerX = catchCanvas.width / 2 - 20;
+
+      // Touch / Mouse listener
+      catchCanvas.addEventListener('mousemove', (e) => {
+        const rect = catchCanvas.getBoundingClientRect();
+        playerX = e.clientX - rect.left - 20;
+      });
+
+      catchCanvas.addEventListener('touchmove', (e) => {
+        const rect = catchCanvas.getBoundingClientRect();
+        playerX = e.touches[0].clientX - rect.left - 20;
+      });
+    }
+
+    function startCatchGame() {
+      document.getElementById('gameStartOverlay').classList.add('hidden');
+      score = 0;
+      items = [];
+      document.getElementById('gameScore').textContent = 'SCORE: 0';
+      if (!catchCanvas) initCatchGame();
+      if (gameLoopId) cancelAnimationFrame(gameLoopId);
+      updateCatchGame();
+    }
+
+    function updateCatchGame() {
+      catchCtx.clearRect(0, 0, catchCanvas.width, catchCanvas.height);
+
+      // Spawn items
+      if (Math.random() < 0.04) {
+        items.push({
+          x: Math.random() * (catchCanvas.width - 20),
+          y: -10,
+          type: Math.random() > 0.3 ? 'cyan' : 'hazard',
+          speed: 2 + Math.random() * 2
+        });
+      }
+
+      // Draw Player Paddle
+      catchCtx.fillStyle = '#00f3ff';
+      catchCtx.shadowBlur = 10;
+      catchCtx.shadowColor = '#00f3ff';
+      catchCtx.fillRect(playerX, catchCanvas.height - 15, 45, 10);
+
+      // Draw Items
+      for (let i = items.length - 1; i >= 0; i--) {
+        const item = items[i];
+        item.y += item.speed;
+
+        catchCtx.fillStyle = item.type === 'cyan' ? '#00f3ff' : '#ff2a55';
+        catchCtx.shadowColor = catchCtx.fillStyle;
+        catchCtx.beginPath();
+        catchCtx.arc(item.x, item.y, 8, 0, Math.PI * 2);
+        catchCtx.fill();
+
+        // Collision Check
+        if (item.y >= catchCanvas.height - 25 && item.x >= playerX && item.x <= playerX + 45) {
+          if (item.type === 'cyan') {
+            score += 10;
+            playSynthBeep(900, 'sine', 0.05);
+          } else {
+            score = Math.max(0, score - 15);
+            playSynthBeep(300, 'sawtooth', 0.1);
+          }
+          document.getElementById('gameScore').textContent = `SCORE: ${score}`;
+          items.splice(i, 1);
+          continue;
+        }
+
+        if (item.y > catchCanvas.height) {
+          items.splice(i, 1);
+        }
+      }
+
+      gameLoopId = requestAnimationFrame(updateCatchGame);
+    }
+
+    /* ==========================================================================
+       8. DAILY CROSSWORD MINI-PUZZLE
+       ========================================================================== */
+    function initCrossword() {
+      const grid = document.getElementById('crosswordGrid');
+      grid.innerHTML = '';
+      const layout = [
+        ['F', 'I', 'A', 'T', ''],
+        ['', 'U', '', '', ''],
+        ['', 'B', '', '', ''],
+        ['', 'E', '', '', ''],
+        ['', 'R', '', '', '']
+      ];
+
+      layout.forEach((row, r) => {
+        row.forEach((cell, c) => {
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.maxLength = 1;
+          inp.dataset.row = r;
+          inp.dataset.col = c;
+          inp.dataset.correct = cell;
+          inp.className = cell ? 'w-8 h-8 bg-slate-900 border border-cyan-500/50 text-cyan-300 font-hud text-center text-xs uppercase focus:outline-none focus:border-cyan-300' : 'w-8 h-8 bg-transparent border-none pointer-events-none';
+          grid.appendChild(inp);
+        });
+      });
+    }
+    initCrossword();
+
+    function checkCrosswordSolution() {
+      let correct = true;
+      document.querySelectorAll('#crosswordGrid input[data-correct]').forEach(inp => {
+        if (inp.dataset.correct && inp.value.toUpperCase() !== inp.dataset.correct) {
+          correct = false;
+        }
+      });
+      if (correct) {
+        showModal('<i class="fa-solid fa-trophy text-amber-400"></i> CRUCIGRAMA RESUELTO', '¡Felicidades! Has completado el crucigrama diario correctamente.');
+      } else {
+        showModal('<i class="fa-solid fa-xmark text-red-400"></i> VERIFICACIÓN FALLIDA', 'Hay letras incorrectas o casillas vacías. Inténtalo de nuevo.');
+      }
+    }
+
+    /* ==========================================================================
+       9. PODCAST RESEARCH SCRIPT GENERATOR
+       ========================================================================== */
+    function generatePodcastScript() {
+      const topic = document.getElementById('podcastTopicInput').value || "Tecnología Urbana";
+      playSynthBeep(850, 'sine', 0.1);
+      const output = document.getElementById('podcastOutput');
+
+      output.innerHTML = `
+        <span class="text-cyan-400">🎙️ FICHA TÉCNICA EPISODIO:</span><br>
+        <strong>Tema:</strong> ${topic}<br>
+        <strong>Estructura:</strong><br>
+        1. Intro (00:00 - 01:30): Contextualización y datos clave de ${topic}.<br>
+        2. Bloque Principal (01:30 - 08:00): Análisis de impacto en rendimiento y finanzas.<br>
+        3. Conclusión (08:00 - 10:00): 3 consejos accionables para la Unidad Jhoss.
+      `;
+    }
+
+    /* ==========================================================================
+       10. INBOX PRIORITY CLASSIFIER
+       ========================================================================== */
+    const inboxItems = [
+      { category: 'finanzas', title: 'Estado de cuenta SAT / IMSS emitido', time: '10:45 AM', tag: 'FINANZAS' },
+      { category: 'uber', title: 'Resumen semanal de ganancias Uber', time: '08:30 AM', tag: 'UBER' },
+      { category: 'finanzas', title: 'Alerta de gasto recortable detectado', time: 'Ayer', tag: 'FINANZAS' }
+    ];
+
+    function filterInbox(category) {
+      const list = document.getElementById('inboxList');
+      list.innerHTML = '';
+      inboxItems.forEach(item => {
+        if (category === 'all' || item.category === category) {
+          const div = document.createElement('div');
+          div.className = 'p-2 rounded bg-black/40 border border-slate-800 flex justify-between items-center';
+          div.innerHTML = `
+            <span><strong class="text-cyan-400">[${item.tag}]</strong> ${item.title}</span>
+            <span class="text-slate-500 text-[10px]">${item.time}</span>
+          `;
+          list.appendChild(div);
+        }
+      });
+    }
+    filterInbox('all');
+
+    /* ==========================================================================
+       11. FUEL EFFICIENCY & EXTRA INCOME LOGIC
+       ========================================================================== */
+    function calculateFuelEfficiency() {
+      const km = parseFloat(document.getElementById('kmDrivenInput').value) || 0;
+      const liters = parseFloat(document.getElementById('litersInput').value) || 1;
+      const res = (km / liters).toFixed(2);
+      
+      const container = document.getElementById('fuelEfficiencyResult');
+      let status = "Rango Óptimo (14-17 km/L)";
+      if (res < 14) status = "⚠️ Consumo Elevado (Revisar presión de llantas)";
+      if (res > 17) status = "⚡ Rendimiento Excelente (Ruta fluida)";
+
+      container.innerHTML = `Rendimiento: <strong>${res} KM/L</strong> — ${status}`;
+    }
+
+    function addExtraIncome() {
+      const src = document.getElementById('extraIncomeSource').value || 'Ingreso Extra';
+      const amt = parseFloat(document.getElementById('extraIncomeAmount').value) || 0;
+      if (!amt) return;
+
+      const list = document.getElementById('extraIncomeList');
+      const div = document.createElement('div');
+      div.className = 'flex justify-between items-center text-emerald-300';
+      div.innerHTML = `<span>• ${src}</span><span>+$${amt.toFixed(2)}</span>`;
+      list.appendChild(div);
+
+      document.getElementById('extraIncomeSource').value = '';
+      document.getElementById('extraIncomeAmount').value = '';
+      playSynthBeep(950, 'sine', 0.08);
+    }
+
+    /* ==========================================================================
+       12. WEB REPLICATOR & 3D ROOM MESH SIMULATOR
+       ========================================================================== */
+    function generateWebReplication() {
+      const url = document.getElementById('webReplicateUrl').value;
+      if (!url) return;
+      playSynthBeep(750, 'sine', 0.1);
+      document.getElementById('webReplicatePreview').innerHTML = `
+        <span class="text-emerald-400">✅ PROTOTIPO HUD GENERADO PARA:</span><br>
+        <code>${url}</code><br>
+        Estructura adaptada a rejilla sci-fi con paleta de colores cian / petróleo.
+      `;
+    }
+
+    // 3D Room Mesh Simulator Canvas
+    let roomCanvas, roomCtx, angleX = 0, angleY = 0;
+    function init3DRoomMesh() {
+      roomCanvas = document.getElementById('room3dCanvas');
+      roomCtx = roomCanvas.getContext('2d');
+      roomCanvas.width = roomCanvas.clientWidth;
+      roomCanvas.height = roomCanvas.clientHeight;
+
+      let isDragging = false;
+      let lastX, lastY;
+
+      roomCanvas.addEventListener('mousedown', e => { isDragging = true; lastX = e.clientX; lastY = e.clientY; });
+      window.addEventListener('mouseup', () => isDragging = false);
+      roomCanvas.addEventListener('mousemove', e => {
+        if (!isDragging) return;
+        angleY += (e.clientX - lastX) * 0.01;
+        angleX += (e.clientY - lastY) * 0.01;
+        lastX = e.clientX; lastY = e.clientY;
+        drawRoomMesh();
+      });
+
+      drawRoomMesh();
+    }
+
+    function drawRoomMesh() {
+      if (!roomCtx) return;
+      roomCtx.clearRect(0, 0, roomCanvas.width, roomCanvas.height);
+      roomCtx.strokeStyle = '#ff8800';
+      roomCtx.lineWidth = 1.5;
+
+      const cx = roomCanvas.width / 2;
+      const cy = roomCanvas.height / 2;
+      const size = 40;
+
+      // Simple 3D Cube Projection simulating room geometry
+      const nodes = [
+        [-size, -size, -size], [size, -size, -size], [size, size, -size], [-size, size, -size],
+        [-size, -size, size],  [size, -size, size],  [size, size, size],  [-size, size, size]
+      ];
+
+      const projected = nodes.map(node => {
+        let x = node[0], y = node[1], z = node[2];
+        // Rotate Y
+        let x1 = x * Math.cos(angleY) + z * Math.sin(angleY);
+        let z1 = -x * Math.sin(angleY) + z * Math.cos(angleY);
+        // Rotate X
+        let y2 = y * Math.cos(angleX) - z1 * Math.sin(angleX);
+        return [cx + x1, cy + y2];
+      });
+
+      const edges = [
+        [0,1],[1,2],[2,3],[3,0],
+        [4,5],[5,6],[6,7],[7,4],
+        [0,4],[1,5],[2,6],[3,7]
+      ];
+
+      roomCtx.beginPath();
+      edges.forEach(edge => {
+        const p1 = projected[edge[0]];
+        const p2 = projected[edge[1]];
+        roomCtx.moveTo(p1[0], p1[1]);
+        roomCtx.lineTo(p2[0], p2[1]);
+      });
+      roomCtx.stroke();
+    }
+
+    function reset3DMesh() {
+      angleX = 0; angleY = 0;
+      drawRoomMesh();
+    }
+
+    /* ==========================================================================
+       13. AZAYO REAL GPS TELEMETRY
+       ========================================================================== */
+    let gpsWatchId = null;
+
+    function toggleGpsTracking() {
+      const btn = document.getElementById('btnGpsToggle');
+      const badge = document.getElementById('gpsStatusBadge');
+
+      if (gpsWatchId !== null) {
+        navigator.geolocation.clearWatch(gpsWatchId);
+        gpsWatchId = null;
+        badge.textContent = 'DESCONECTADO';
+        badge.className = 'text-[10px] px-2 py-0.5 bg-red-950 border border-red-500/40 text-red-300 rounded font-mono';
+        btn.textContent = 'CONECTAR GPS REAL';
+        return;
+      }
+
+      if ('geolocation' in navigator) {
+        badge.textContent = 'BUSCANDO SATELLITE...';
+        badge.className = 'text-[10px] px-2 py-0.5 bg-amber-950 border border-amber-500/40 text-amber-300 rounded font-mono animate-pulse';
+
+        gpsWatchId = navigator.geolocation.watchPosition(
+          pos => {
+            badge.textContent = 'ENLACE GPS ACTIVO';
+            badge.className = 'text-[10px] px-2 py-0.5 bg-emerald-950 border border-emerald-500/40 text-emerald-300 rounded font-mono';
+            document.getElementById('gpsLat').textContent = pos.coords.latitude.toFixed(6);
+            document.getElementById('gpsLng').textContent = pos.coords.longitude.toFixed(6);
+            const speedKmh = pos.coords.speed ? (pos.coords.speed * 3.6).toFixed(1) : 0;
+            document.getElementById('gpsSpeed').textContent = `${speedKmh} KM/H`;
+          },
+          err => {
+            showModal('<i class="fa-solid fa-location-slash text-red-400"></i> ERROR GPS', 'No se pudo acceder a la geolocalización de tu dispositivo.');
+          },
+          { enableHighAccuracy: true }
+        );
+        btn.textContent = 'DESCONECTAR GPS';
+      } else {
+        showModal('GPS NO SOPORTADO', 'Tu navegador o dispositivo no soporta la API Geolocation.');
+      }
+    }
+
+    /* ==========================================================================
+       14. LOCAL STORAGE & CHECKBOX STATE PERSISTENCE
+       ========================================================================== */
+    function saveCheckState(chk) {
+      localStorage.setItem(`halo_chk_${chk.id}`, chk.checked);
+      playSynthBeep(700, 'sine', 0.05);
+    }
+
+    function loadSavedStates() {
+      document.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+        const val = localStorage.getItem(`halo_chk_${chk.id}`);
+        if (val !== null) chk.checked = (val === 'true');
+      });
+    }
+
+    function confirmResetData() {
+      if (confirm("¿Deseas reiniciar todos los registros del tablero HALO // MUSE?")) {
+        localStorage.clear();
+        location.reload();
+      }
+    }
+
+    // ON INITIAL WINDOW LOAD
+    window.onload = function() {
+      loadSavedStates();
+      initCatchGame();
+      init3DRoomMesh();
+    };
+  </script>
+</body>
+</html>
