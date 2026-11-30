@@ -5,3 +5,4 @@ vehicle_tactical_moto.jpg moto táctica · tactical_moto <vehículo> brillo 0xff
 vehicle_hex_tank.jpg blindado 6x6 · hex_tank <vehículo> brillo 0xff00ff66
 vehicle_wireframe_coupe.jpg coupé wireframe · wireframe_coupe <vehículo> brillo 0xff00f0ff 
 vehicle_armored_rig.jpg tráiler blindado · armored_rig <vehículo> brillo 0xffff5722
+ 
