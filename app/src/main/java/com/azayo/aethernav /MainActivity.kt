@@ -157,7 +157,7 @@ fun AetherNavApp(navCore: NavigationCore) {
                     onCreate(null)
                     getMapAsync { map ->
                         mapInstance = map
-                        map.setStyle(Style.Builder().fromUri("https://cartocdn.com"))
+                        map.setStyle(Style.Builder().fromUri("https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json"))
                         map.uiSettings.isCompassEnabled = false
                         map.uiSettings.isLogoEnabled = false
                     }
