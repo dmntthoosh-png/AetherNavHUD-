@@ -1,7 +1,7 @@
 name: Build AETHER-NAV APK
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "AetherNavHUD" ]
   workflow_dispatch:
 jobs:
   build:
