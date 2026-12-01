@@ -157,7 +157,8 @@ fun AetherNavApp(navCore: NavigationCore) {
                     onCreate(null)
                     getMapAsync { map ->
                         mapInstance = map
-                        map.setStyle(Style.Builder().fromUri("https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json"))
+                        val styleJson = ctx.resources.openRawResource(R.raw.aether_clay_style).bufferedReader().use { it.readText() }
+map.setStyle(Style.Builder().fromJson(styleJson))
                         map.uiSettings.isCompassEnabled = false
                         map.uiSettings.isLogoEnabled = false
                     }
