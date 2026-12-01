@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.abs
 import kotlin.math.cos
+import kotlin.math.PI
 import kotlin.math.sin
 
 @Composable
@@ -145,7 +146,33 @@ fun HolographicAvatarBeacon(avatar: AvatarEntity, speedKmh: Float, bearing: Floa
         animationSpec = infiniteRepeatable(tween(1100, easing = LinearEasing), RepeatMode.Reverse),
         label = "scan"
     )
-    val bounceOffset by infiniteTransition.animateFloat(
+    
+CICLO DE CAMINATA: la fase del paso va de 0 a 1 y se repite.
+Parado = respiración suave. Caminando = pasos con rebote, balanceo
+nolateral e inclinación. En vehículo = vibración de motor, sin pasos.
+val isVehicle = avatar.isVehicle
+val stepDurationMs = when {
+    isVehicle -> 240
+    speedKmh < 0.5f -> 1500
+    speedKmh < 6f -> 520
+    speedKmh < 14f -> 380
+    else -> 300
+}
+val stepPhase by infiniteTransition.animateFloat(
+    initialValue = 0f,
+    targetValue = 1f,
+    animationSpec = infiniteRepeatable(
+        tween(stepDurationMs, easing = LinearEasing), RepeatMode.Restart
+    ),
+    label = "step"
+)
+Un paso = una subida y bajada del cuerpo + balanceo de cadera
+val twoPi = 6.28318f
+val stepAmp = if (isVehicle || speedKmh < 0.5f) 1.5f else 7f
+val swayAmp = if (isVehicle || speedKmh < 0.5f) 0.5f else 3.5f
+val bobY = -abs(sin(stepPhase * PI.toFloat())) * stepAmp
+val swayX = sin(stepPhase * twoPi) * 3f
+val tiltZ = sin(stepPhase * twoPi) * swayAmpval bounceOffset by infiniteTransition.animateFloat(
         initialValue = -4f,
         targetValue = 4f,
         animationSpec = infiniteRepeatable(tween(if (speedKmh > 2f) 350 else 1200, easing = FastOutSlowInEasing), RepeatMode.Reverse),
