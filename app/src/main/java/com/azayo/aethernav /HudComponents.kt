@@ -27,9 +27,10 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.sin
-import kotlin.math.PI
+
 
 @Composable
 fun TacticalRadarOverlay(bearing: Float, modifier: Modifier = Modifier) {
