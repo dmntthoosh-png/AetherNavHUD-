@@ -30,8 +30,6 @@ data class NavTelemetry(
     val isHologramMirrorMode: Boolean = false,
     val activeLayer: MapLayerMode = MapLayerMode.ISOMETRIC_3D_CLAY,
     val activeAvatar: AvatarEntity = AvatarEntity.YOSRAV_CAR
-    val preferredWalkerAvatar: AvatarEntity = AvatarEntity.CYBER_REPTILE,
-    val preferredVehicleAvatar: AvatarEntity = AvatarEntity.WIREFRAME_COUPE,
     val autoSwitchBySpeed: Boolean = true
 )
 
@@ -49,15 +47,8 @@ enum class AvatarEntity(
    val drawableRes: Int,
    val glowColorHex: Long
 ){
-   YOSRAV_CAR("YOSRAV Táctico", true, R.drawable.yosrav_car, 0xFF00E5FF)
-}
-    CYBER_REPTILE("Androide Cibernético", false, R.drawable.avatar_reptile, 0xFF00E5FF),
-    NEON_CREATURE("Entidad Energética", false, R.drawable.avatar_neon_creature, 0xFFFF007F),
-    MECH_WOLF_RIDER("Lobo Mecánico", false, R.drawable.avatar_mech_wolf, 0xFFFF3D00),
-    TACTICAL_MOTO("Moto Táctica", true, R.drawable.vehicle_tactical_moto, 0xFFFFAB00),
-    HEX_TANK("Blindado 6x6", true, R.drawable.vehicle_hex_tank, 0xFF00FF66),
-    WIREFRAME_COUPE("Coupé Wireframe", true, R.drawable.vehicle_wireframe_coupe, 0xFF00F0FF),
-    ARMORED_RIG("Tráiler Blindado", true, R.drawable.vehicle_armored_rig, 0xFFFF5722)
+   YOSRAV_CAR("YOSRAV Táctico", true, R.drawable.yosrav_car, 0xFF00E5FF),
+   NEON_CREATURE("Entidad Energética", false, R.drawable.avatar_neon_creature, 0xFFFF007F)
 }
 
 class NavigationCore(private val context: Context) : SensorEventListener {
