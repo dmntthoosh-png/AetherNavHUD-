@@ -29,7 +29,7 @@ data class NavTelemetry(
     val isBluetoothAudioConnected: Boolean = false,
     val isHologramMirrorMode: Boolean = false,
     val activeLayer: MapLayerMode = MapLayerMode.ISOMETRIC_3D_CLAY,
-    val activeAvatar: AvatarEntity = AvatarEntity.CYBER_REPTILE,
+    val activeAvatar: AvatarEntity = AvatarEntity.YOSRAV_CAR
     val preferredWalkerAvatar: AvatarEntity = AvatarEntity.CYBER_REPTILE,
     val preferredVehicleAvatar: AvatarEntity = AvatarEntity.WIREFRAME_COUPE,
     val autoSwitchBySpeed: Boolean = true
@@ -44,11 +44,13 @@ enum class MapLayerMode(val title: String) {
 }
 
 enum class AvatarEntity(
-    val title: String,
-    val isVehicle: Boolean,
-    val drawableRes: Int,
-    val glowColorHex: Long
-) {
+   val title: String,
+   val isVehicle: Boolean,
+   val drawableRes: Int,
+   val glowColorHex: Long
+){
+   YOSRAV_CAR("YOSRAV Táctico", true, R.drawable.yosrav_car, 0xFF00E5FF)
+}
     CYBER_REPTILE("Androide Cibernético", false, R.drawable.avatar_reptile, 0xFF00E5FF),
     NEON_CREATURE("Entidad Energética", false, R.drawable.avatar_neon_creature, 0xFFFF007F),
     MECH_WOLF_RIDER("Lobo Mecánico", false, R.drawable.avatar_mech_wolf, 0xFFFF3D00),
