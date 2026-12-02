@@ -310,7 +310,9 @@ map.setStyle(Style.Builder().fromJson(styleJson))
                                 endLon = place.lon,
                                 isWalking = !telemetry.activeAvatar.isVehicle
                             )
-                            if (route != null) {
+                            if (route != null) else {
+    navCore.speakCompanion("No pude calcular la ruta. Revisa tu conexión a internet.")
+                            }{
                                 activeRoute = route
                                 activeDestinationName = place.name.substringBefore(",")
                                 navCore.returnFromTeleport()
