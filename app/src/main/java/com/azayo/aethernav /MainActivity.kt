@@ -137,7 +137,8 @@ fun AetherNavApp(navCore: NavigationCore) {
             btHub.connectToExternalDisplay(targetDevice) { success, _ ->
                 navCore.speakCompanion(if (success) "Enlace con pantalla ESP32 establecido." else "No se pudo conectar la pantalla.")
             }
-        } else {
+        } else {showBtPicker:
+var showAvatarMenu by remember { mutableStateOf(false) }
             showBtPicker = !showBtPicker
         }
     }
@@ -309,29 +310,24 @@ map.setStyle(Style.Builder().fromJson(styleJson))
                                 endLat = place.lat,
                                 endLon = place.lon,
                                 isWalking = !telemetry.activeAvatar.isVehicle
-                            )
-                            if (route != null) 
-                            else {
-    navCore.speakCompanion("No pude calcular la ruta. Revisa tu conexión a internet.")
-                            }{
-                                activeRoute = route
-                                activeDestinationName = place.name.substringBefore(",")
-                                navCore.returnFromTeleport()
-                                btHub.requestNavigationAudioFocus()
-                                val firstStep = route.steps.firstOrNull()?.instruction ?: "Ruta iniciada"
-                                navCore.speakCompanion("Destino fijado hacia $activeDestinationName. $firstStep")
+                            if (route != null) {
+                             activeRoute = route
+                             activeDestinationName = place.name.substringBefore(",")
+                             navCore.returnFromTeleport()
+                             btHub.requestNavigationAudioFocus()
+                         val firstStep = route.steps.firstOrNull()?.instruction ?: "Ruta iniciada"
+                             navCore.speakCompanion("Destino fijado hacia $activeDestinationName. $firstStep")
+                    } else {
+                        navCore.speakCompanion("No pude calcular la ruta. Revisa tu conexión a internet.")
                             }
-                        }
-                    }
-                )
-            } else {
+         else {
                 ActiveRouteHudPanel(
                     route = activeRoute!!,
                     destinationName = activeDestinationName,
                     currentLat = telemetry.realLat,
                     currentLon = telemetry.realLon,
                     speedKmh = telemetry.speedKmh,
-                    onCancelRoute = {
+                 onCancelRoute = {
                         activeRoute = null
                         activeDestinationName = ""
                         mapInstance?.getStyle { style ->
@@ -344,28 +340,40 @@ map.setStyle(Style.Builder().fromJson(styleJson))
                 )
             }
         }
-        if (telemetry.activeLayer == MapLayerMode.TACTICAL_RADAR || telemetry.activeLayer == MapLayerMode.ISOMETRIC_3D_CLAY) {
-            TacticalRadarOverlay(
-                bearing = telemetry.bearing,
-                modifier = Modifier
-                    .align(Alignment.CenterEnd)
-                    .padding(end = 12.dp)
-            )
-        
-                    Text(
-                        text = "${if (item.isVehicle) "[VEHÍCULO]" else "[CAMINATA]"} ${item.title}",
-                        color = if (telemetry.activeAvatar == item) Color(0xFF00FF66) else Color.White,
-                        fontSize = 12.sp,
-                        modifier = Modifier
-                            .clickable {
-                                navCore.setAvatar(item)
-                                showAvatarMenu = false
-                            }
-                            .padding(vertical = 4.dp)
-                    )
-                }
-            }
-        }
+if (telemetry.activeLayer == MapLayerMode.TACTICAL_RADAR || telemetry.activeLayer == MapLayerMode.ISOMETRIC_3D_CLAY) {
+TacticalRadarOverlay(
+bearing = telemetry.bearing,
+modifier = Modifier
+.align(Alignment.CenterEnd)
+.padding(end = 12.dp)
+)
+}
+if (showAvatarMenu) {
+Column(
+modifier = Modifier
+.align(Alignment.TopEnd)
+.padding(top = 50.dp, end = 12.dp)
+.background(Color(0xEE03131E), RoundedCornerShape(10.dp))
+.border(1.5.dp, Color(0xFF00E5FF), RoundedCornerShape(10.dp))
+.padding(10.dp),
+verticalArrangement = Arrangement.spacedBy(6.dp)
+) {
+Text("SELECCIONAR HOLOGRAMA:", color = Color(0xFF00E5FF), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+AvatarEntity.entries.forEach { item ->
+Text(
+text = "${if (item.isVehicle) "[VEHÍCULO]" else "[CAMINATA]"} ${item.title}",
+color = if (telemetry.activeAvatar == item) Color(0xFF00FF66) else Color.White,
+fontSize = 12.sp,
+modifier = Modifier
+.clickable {
+navCore.setAvatar(item)
+showAvatarMenu = false
+}
+.padding(vertical = 4.dp)
+)
+}
+}
+}
         if (showBtPicker) {
             Column(
                 modifier = Modifier
