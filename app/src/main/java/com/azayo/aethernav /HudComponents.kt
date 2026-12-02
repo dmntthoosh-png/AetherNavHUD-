@@ -28,8 +28,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.abs
-import kotlin.math.PI
 import kotlin.math.sin
+import kotlin.math.PI
 
 @Composable
 fun TacticalRadarOverlay(bearing: Float, modifier: Modifier = Modifier) {
@@ -145,42 +145,81 @@ fun HolographicAvatarBeacon(avatar: AvatarEntity, speedKmh: Float, bearing: Floa
         animationSpec = infiniteRepeatable(tween(1100, easing = LinearEasing), RepeatMode.Reverse),
         label = "scan"
     )
-    
-CICLO DE CAMINATA: la fase del paso va de 0 a 1 y se repite.
-Parado = respiración suave. Caminando = pasos con rebote, balanceo
-nolateral e inclinación. En vehículo = vibración de motor, sin pasos.
-val isVehicle = avatar.isVehicle
-val stepDurationMs = when {
-    isVehicle -> 240
-    speedKmh < 0.5f -> 1500
-    speedKmh < 6f -> 520
-    speedKmh < 14f -> 380
-    else -> 300
-}
-val stepPhase by infiniteTransition.animateFloat(
-    initialValue = 0f,
-    targetValue = 1f,
-    animationSpec = infiniteRepeatable(
-        tween(stepDurationMs, easing = LinearEasing), RepeatMode.Restart
-    ),
-    label = "step"
-)
-Un paso = una subida y bajada del cuerpo + balanceo de cadera
-val twoPi = 6.28318f
-val stepAmp = if (isVehicle || speedKmh < 0.5f) 1.5f else 7f
-val swayAmp = if (isVehicle || speedKmh < 0.5f) 0.5f else 3.5f
-val bobY = -abs(sin(stepPhase * PI.toFloat())) * stepAmp
-val swayX = sin(stepPhase * twoPi) * 3f
-val tiltZ = sin(stepPhase * twoPi) * swayAmpval bounceOffset by infiniteTransition.animateFloat(
-        initialValue = -4f,
-        targetValue = 4f,
-        animationSpec = infiniteRepeatable(tween(if (speedKmh > 2f) 350 else 1200, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "bounce"
+    val stepPhase by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            tween(
+                durationMillis = when {
+                    avatar.isVehicle -> 240
+                    speedKmh < 0.5f -> 1500
+                    speedKmh < 6f -> 520
+                    speedKmh < 14f -> 380
+                    else -> 300
+                },
+                easing = LinearEasing
+            ),
+            RepeatMode.Restart
+        ),
+        label = "step"
     )
+    val flicker by infiniteTransition.animateFloat(
+        initialValue = 0.88f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(140, easing = LinearEasing), RepeatMode.Reverse),
+        label = "flicker"
+    )
+    val levitate by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(2600, easing = LinearEasing), RepeatMode.Restart),
+        label = "levitate"
+    )
+    val pulseRing by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(1800, easing = LinearEasing), RepeatMode.Restart),
+        label = "pulse"
+    )
+
+    val isWalking = !avatar.isVehicle && speedKmh >= 0.5f
+    val stepAmp = if (isWalking) 7f else 1.5f
+    val swayAmp = if (isWalking) 3.5f else 0.5f
+    val bobY = -abs(sin(stepPhase * PI.toFloat())) * stepAmp
+    val swayX = sin(stepPhase * (2f * PI.toFloat())) * 3f
+    val tiltZ = sin(stepPhase * (2f * PI.toFloat())) * swayAmp
+    val floatY = sin(levitate * 2f * PI.toFloat()) * 3f
+    val totalY = bobY + floatY
+    val breathe = 1f + 0.015f * sin(levitate * 2f * PI.toFloat())
+
     val holoColor = Color(avatar.glowColorHex)
+    val fringeCyan = Color(0xFF00E5FF)
+    val fringeMagenta = Color(0xFFFF007F)
 
     Box(modifier = modifier.size(135.dp), contentAlignment = Alignment.Center) {
         Canvas(modifier = Modifier.fillMaxSize()) {
+            val conePath = Path().apply {
+                moveTo(size.width * 0.15f, size.height * 0.78f)
+                lineTo(size.width * 0.85f, size.height * 0.78f)
+                lineTo(size.width * 0.68f, size.height * 0.06f)
+                lineTo(size.width * 0.32f, size.height * 0.06f)
+                close()
+            }
+            drawPath(
+                path = conePath,
+                brush = Brush.verticalGradient(
+                    listOf(holoColor.copy(alpha = 0.20f), holoColor.copy(alpha = 0.02f))
+                )
+            )
+            val pulseSize = 0.80f + 0.25f * pulseRing
+            val pulseW = size.width * 0.8f * pulseSize
+            val pulseH = size.height * 0.26f * pulseSize
+            drawOval(
+                color = holoColor.copy(alpha = (1f - pulseRing) * 0.45f),
+                topLeft = Offset(size.width * 0.5f - pulseW / 2f, size.height * 0.78f - pulseH / 2f),
+                size = Size(pulseW, pulseH),
+                style = Stroke(width = 2f)
+            )
             drawOval(color = holoColor.copy(alpha = 0.35f), topLeft = Offset(size.width * 0.1f, size.height * 0.65f), size = Size(size.width * 0.8f, size.height * 0.26f))
             drawOval(color = holoColor, topLeft = Offset(size.width * 0.1f, size.height * 0.65f), size = Size(size.width * 0.8f, size.height * 0.26f), style = Stroke(width = 3f))
             drawRect(
@@ -192,12 +231,45 @@ val tiltZ = sin(stepPhase * twoPi) * swayAmpval bounceOffset by infiniteTransiti
 
         Image(
             painter = painterResource(id = avatar.drawableRes),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            colorFilter = ColorFilter.tint(fringeCyan),
+            modifier = Modifier.size(105.dp).graphicsLayer {
+                translationY = totalY; translationX = swayX - 3f; rotationZ = tiltZ
+                scaleX = breathe; scaleY = breathe; alpha = 0.35f
+            }
+        )
+        Image(
+            painter = painterResource(id = avatar.drawableRes),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            colorFilter = ColorFilter.tint(fringeMagenta),
+            modifier = Modifier.size(105.dp).graphicsLayer {
+                translationY = totalY; translationX = swayX + 3f; rotationZ = tiltZ
+                scaleX = breathe; scaleY = breathe; alpha = 0.35f
+            }
+        )
+        Image(
+            painter = painterResource(id = avatar.drawableRes),
             contentDescription = avatar.title,
             contentScale = ContentScale.Fit,
-            modifier = Modifier.size(105.dp).graphicsLayer { translationY = bounceOffset; alpha = 0.90f }
+            modifier = Modifier.size(105.dp).graphicsLayer {
+                translationY = totalY; translationX = swayX; rotationZ = tiltZ
+                scaleX = breathe; scaleY = breathe; alpha = 0.90f * flicker
+            }
         )
 
         Canvas(modifier = Modifier.fillMaxSize()) {
+            var y = size.height * 0.12f
+            while (y < size.height * 0.80f) {
+                drawLine(
+                    color = Color.White.copy(alpha = 0.05f),
+                    start = Offset(size.width * 0.15f, y),
+                    end = Offset(size.width * 0.85f, y),
+                    strokeWidth = 1f
+                )
+                y += 9f
+            }
             val lineY = size.height * (0.12f + 0.65f * scanLineY)
             drawLine(color = Color.White.copy(alpha = 0.85f), start = Offset(size.width * 0.15f, lineY), end = Offset(size.width * 0.85f, lineY), strokeWidth = 2.5f)
         }
