@@ -301,7 +301,7 @@ map.setStyle(Style.Builder().fromJson(styleJson))
                     },
                     onNavigateToPlace = { place ->
                         scope.launch {
-                           val route = routingEngine.calculateRoute(
+                           val route = routingEngine.calculateRoute)
 startLat = telemetry.realLat,
 startLon = telemetry.realLon,
 endLat = place.lat,
@@ -339,8 +339,7 @@ style.removeSource("aether-route-source")
 navCore.speakCompanion("Navegación cancelada.")
 }
 )
-}
-} 
+
             }
         }
 if (telemetry.activeLayer == MapLayerMode.TACTICAL_RADAR || telemetry.activeLayer == MapLayerMode.ISOMETRIC_3D_CLAY) {
