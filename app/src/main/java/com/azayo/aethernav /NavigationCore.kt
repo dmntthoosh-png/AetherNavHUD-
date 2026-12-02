@@ -29,7 +29,7 @@ data class NavTelemetry(
     val isBluetoothAudioConnected: Boolean = false,
     val isHologramMirrorMode: Boolean = false,
     val activeLayer: MapLayerMode = MapLayerMode.ISOMETRIC_3D_CLAY,
-    val activeAvatar: AvatarEntity = AvatarEntity.YOSRAV_CAR
+    val activeAvatar: AvatarEntity = AvatarEntity.YOSRAV_CAR,
     val autoSwitchBySpeed: Boolean = true
 )
 
@@ -102,10 +102,10 @@ class NavigationCore(private val context: Context) : SensorEventListener {
                 val current = _telemetry.value
 
                 val resolvedAvatar = if (current.autoSwitchBySpeed) {
-                    if (speedKmh > 14f) current.preferredVehicleAvatar else current.preferredWalkerAvatar
-                } else {
-                    current.activeAvatar
-                }
+if (speedKmh > 14f) AvatarEntity.YOSRAV_CAR else AvatarEntity.NEON_CREATURE
+} else {
+current.activeAvatar
+}
 
                 _telemetry.value = current.copy(
                     realLat = loc.latitude,
@@ -159,9 +159,7 @@ class NavigationCore(private val context: Context) : SensorEventListener {
     fun setAvatar(avatar: AvatarEntity) {
         val current = _telemetry.value
         _telemetry.value = current.copy(
-            activeAvatar = avatar,
-            preferredWalkerAvatar = if (!avatar.isVehicle) avatar else current.preferredWalkerAvatar,
-            preferredVehicleAvatar = if (avatar.isVehicle) avatar else current.preferredVehicleAvatar
+        activeAvatar = avatar
         )
         speakCompanion("Avatar actualizado a ${avatar.title}")
     }
