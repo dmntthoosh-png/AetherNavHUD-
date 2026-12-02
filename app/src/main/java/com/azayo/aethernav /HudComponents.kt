@@ -87,7 +87,6 @@ fun WireframeTerrainAndGlobeLayer(isGlobeMode: Boolean, speedKmh: Float, modifie
         animationSpec = infiniteRepeatable(tween(1500, easing = LinearEasing)),
         label = "wave"
     )
-
     Canvas(modifier = modifier.fillMaxSize()) {
         val cyan = Color(0xFF00F0FF)
         val amber = Color(0xFFFFAB00)
