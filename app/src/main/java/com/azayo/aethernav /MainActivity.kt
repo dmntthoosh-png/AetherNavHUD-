@@ -58,7 +58,7 @@ fun AetherNavApp(navCore: NavigationCore) {
     val telemetry by navCore.telemetry.collectAsState()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-
+       
     val routingEngine = remember { FreeRoutingEngine() }
     val btHub = remember { BluetoothHardwareHub(context) }
     val deviationMonitor = remember { RouteDeviationMonitor(routingEngine, navCore, btHub) }
@@ -69,6 +69,9 @@ fun AetherNavApp(navCore: NavigationCore) {
     var activeRoute by remember { mutableStateOf<NavigationRoute?>(null) }
     var activeDestinationName by remember { mutableStateOf("") }
     var mapInstance by remember { mutableStateOf<MapLibreMap?>(null) }
+   } else {
+showBtPicker = !showBtPicker
+} 
     var showBtPicker by remember { mutableStateOf(false) }
 
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -136,9 +139,7 @@ fun AetherNavApp(navCore: NavigationCore) {
             navCore.speakCompanion("Conectando con pantalla holográfica externa.")
             btHub.connectToExternalDisplay(targetDevice) { success, _ ->
                 navCore.speakCompanion(if (success) "Enlace con pantalla ESP32 establecido." else "No se pudo conectar la pantalla.")
-       } else {
-showBtPicker = !showBtPicker
-} 
+            }
     Box(
         modifier = Modifier
             .fillMaxSize()
