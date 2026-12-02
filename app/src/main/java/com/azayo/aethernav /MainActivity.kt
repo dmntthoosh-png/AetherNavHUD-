@@ -69,7 +69,6 @@ fun AetherNavApp(navCore: NavigationCore) {
     var activeRoute by remember { mutableStateOf<NavigationRoute?>(null) }
     var activeDestinationName by remember { mutableStateOf("") }
     var mapInstance by remember { mutableStateOf<MapLibreMap?>(null) }
-    var showAvatarMenu by remember { mutableStateOf(false) }
     var showBtPicker by remember { mutableStateOf(false) }
 
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -206,7 +205,6 @@ map.setStyle(Style.Builder().fromJson(styleJson))
             bearing = telemetry.bearing,
             modifier = Modifier
                 .align(Alignment.Center)
-                .clickable { showAvatarMenu = !showAvatarMenu }
         )
 
         Column(
@@ -350,19 +348,7 @@ map.setStyle(Style.Builder().fromJson(styleJson))
                     .align(Alignment.CenterEnd)
                     .padding(end = 12.dp)
             )
-        }
-        if (showAvatarMenu) {
-            Column(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(top = 50.dp, end = 12.dp)
-                    .background(Color(0xEE03131E), RoundedCornerShape(10.dp))
-                    .border(1.5.dp, Color(0xFF00E5FF), RoundedCornerShape(10.dp))
-                    .padding(10.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Text("SELECCIONAR HOLOGRAMA:", color = Color(0xFF00E5FF), fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                AvatarEntity.entries.forEach { item ->
+        
                     Text(
                         text = "${if (item.isVehicle) "[VEHÍCULO]" else "[CAMINATA]"} ${item.title}",
                         color = if (telemetry.activeAvatar == item) Color(0xFF00FF66) else Color.White,
