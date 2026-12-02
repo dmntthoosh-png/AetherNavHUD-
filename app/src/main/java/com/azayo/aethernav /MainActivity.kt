@@ -301,40 +301,46 @@ map.setStyle(Style.Builder().fromJson(styleJson))
                     },
                     onNavigateToPlace = { place ->
                         scope.launch {
-                            val route = routingEngine.calculateRoute(
-                                startLat = telemetry.realLat,
-                                startLon = telemetry.realLon,
-                                endLat = place.lat,
-                                endLon = place.lon,
-                                isWalking = !telemetry.activeAvatar.isVehicle
-                            if (route != null) {
-                             activeRoute = route
-                             activeDestinationName = place.name.substringBefore(",")
-                             navCore.returnFromTeleport()
-                             btHub.requestNavigationAudioFocus()
-                         val firstStep = route.steps.firstOrNull()?.instruction ?: "Ruta iniciada"
-                             navCore.speakCompanion("Destino fijado hacia $activeDestinationName. $firstStep")
-                    } else {
-                        navCore.speakCompanion("No pude calcular la ruta. Revisa tu conexión a internet.")
-                            }
-         else {
-                ActiveRouteHudPanel(
-                    route = activeRoute!!,
-                    destinationName = activeDestinationName,
-                    currentLat = telemetry.realLat,
-                    currentLon = telemetry.realLon,
-                    speedKmh = telemetry.speedKmh,
-                 onCancelRoute = {
-                        activeRoute = null
-                        activeDestinationName = ""
-                        mapInstance?.getStyle { style ->
-                            style.removeLayer("route-glow-layer")
-                            style.removeLayer("route-core-layer")
-                            style.removeSource("aether-route-source")
-                        }
-                        navCore.speakCompanion("Navegación cancelada.")
-                    }
-                )
+                           val route = routingEngine.calculateRoute(
+startLat = telemetry.realLat,
+startLon = telemetry.realLon,
+endLat = place.lat,
+endLon = place.lon,
+isWalking = !telemetry.activeAvatar.isVehicle
+)
+if (route != null) {
+activeRoute = route
+activeDestinationName = place.name.substringBefore(",")
+navCore.returnFromTeleport()
+btHub.requestNavigationAudioFocus()
+val firstStep = route.steps.firstOrNull()?.instruction ?: "Ruta iniciada"
+navCore.speakCompanion("Destino fijado hacia $activeDestinationName. $firstStep")
+} else {
+navCore.speakCompanion("No pude calcular la ruta. Revisa tu conexión a internet.")
+}
+}
+}
+)
+} else {
+ActiveRouteHudPanel(
+route = activeRoute!!,
+destinationName = activeDestinationName,
+currentLat = telemetry.realLat,
+currentLon = telemetry.realLon,
+speedKmh = telemetry.speedKmh,
+onCancelRoute = {
+activeRoute = null
+activeDestinationName = ""
+mapInstance?.getStyle { style ->
+style.removeLayer("route-glow-layer")
+style.removeLayer("route-core-layer")
+style.removeSource("aether-route-source")
+}
+navCore.speakCompanion("Navegación cancelada.")
+}
+)
+}
+} 
             }
         }
 if (telemetry.activeLayer == MapLayerMode.TACTICAL_RADAR || telemetry.activeLayer == MapLayerMode.ISOMETRIC_3D_CLAY) {
