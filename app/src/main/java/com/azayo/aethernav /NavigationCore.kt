@@ -40,7 +40,6 @@ enum class MapLayerMode(val title: String) {
     AR_POINT_CLOUD("AR Point Cloud"),
     ARCHITECTURAL_GLOBE("Blueprint Globe")
 }
-
 enum class AvatarEntity(
    val title: String,
    val isVehicle: Boolean,
