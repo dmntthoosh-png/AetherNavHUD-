@@ -136,13 +136,9 @@ fun AetherNavApp(navCore: NavigationCore) {
             navCore.speakCompanion("Conectando con pantalla holográfica externa.")
             btHub.connectToExternalDisplay(targetDevice) { success, _ ->
                 navCore.speakCompanion(if (success) "Enlace con pantalla ESP32 establecido." else "No se pudo conectar la pantalla.")
-            }
-        } else {showBtPicker:
-var showAvatarMenu by remember { mutableStateOf(false) }
-            showBtPicker = !showBtPicker
-        }
-    }
-
+       } else {
+showBtPicker = !showBtPicker
+} 
     Box(
         modifier = Modifier
             .fillMaxSize()
