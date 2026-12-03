@@ -68,10 +68,7 @@ fun AetherNavApp(navCore: NavigationCore) {
     var activeRoute by remember { mutableStateOf<NavigationRoute?>(null) }
     var activeDestinationName by remember { mutableStateOf("") }
     var mapInstance by remember { mutableStateOf<MapLibreMap?>(null) }
-   } 
-else {
-showBtPicker = !showBtPicker
-} 
+    var showAvatarMenu by remember { mutableStateOf(false) }
     var showBtPicker by remember { mutableStateOf(false) }
 
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -140,6 +137,8 @@ showBtPicker = !showBtPicker
             btHub.connectToExternalDisplay(targetDevice) { success, _ ->
                 navCore.speakCompanion(if (success) "Enlace con pantalla ESP32 establecido." else "No se pudo conectar la pantalla.")
             }
+        }
+    }
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -301,7 +300,7 @@ map.setStyle(Style.Builder().fromJson(styleJson))
                     },
                     onNavigateToPlace = { place ->
                         scope.launch {
-                           val route = routingEngine.calculateRoute)
+                           val route = routingEngine.calculateRoute(
 startLat = telemetry.realLat,
 startLon = telemetry.realLon,
 endLat = place.lat,
@@ -319,8 +318,7 @@ navCore.speakCompanion("Destino fijado hacia $activeDestinationName. $firstStep"
 navCore.speakCompanion("No pude calcular la ruta. Revisa tu conexión a internet.")
 }
 }
-)
-                        {
+                    })
 } else {
 ActiveRouteHudPanel(
 route = activeRoute!!,
