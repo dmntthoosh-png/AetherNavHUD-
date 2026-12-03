@@ -51,7 +51,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-
 @SuppressLint("MissingPermission")
 @Composable
 fun AetherNavApp(navCore: NavigationCore) {
@@ -69,7 +68,8 @@ fun AetherNavApp(navCore: NavigationCore) {
     var activeRoute by remember { mutableStateOf<NavigationRoute?>(null) }
     var activeDestinationName by remember { mutableStateOf("") }
     var mapInstance by remember { mutableStateOf<MapLibreMap?>(null) }
-   } else {
+   } 
+else {
 showBtPicker = !showBtPicker
 } 
     var showBtPicker by remember { mutableStateOf(false) }
@@ -319,8 +319,8 @@ navCore.speakCompanion("Destino fijado hacia $activeDestinationName. $firstStep"
 navCore.speakCompanion("No pude calcular la ruta. Revisa tu conexión a internet.")
 }
 }
-}
 )
+                        {
 } else {
 ActiveRouteHudPanel(
 route = activeRoute!!,
