@@ -157,8 +157,8 @@ class NavigationCore(private val context: Context) : SensorEventListener {
     }
 
     fun setAvatar(avatar: AvatarEntity) {
-        val current = current.copy(
-        activeAvatar = avatar
+        _telemetry.value = _telemetry.value.copy(
+            activeAvatar = avatar
         )
         speakCompanion("Avatar actualizado a ${avatar.title}")
     }
